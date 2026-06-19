@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+main > div,
+main > .section,
+main > .section:first-of-type {
+  margin: 0;
+}
+main > .section > div {
+  max-width: none;
+  padding: 0;
+}
+body {
+  overflow: auto;
+}
+
+main .search-products {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 8px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+main .search-products .carousel-wrapper {
+  position: relative;
+}
+
+main .search-products .products-carousel {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0;
+}
+
+main .search-products .products-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+main .search-products .product-card {
+  flex: 0 0 220px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+main .search-products .product-image {
+  position: relative;
+  flex: 6;
+  overflow: hidden;
+}
+
+main .search-products .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+main .search-products .cta-on-image {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+main .search-products .cta-on-image:hover {
+  opacity: 0.9;
+}
+
+main .search-products .product-info {
+  flex: 4;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+main .search-products .product-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+main .search-products .product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+main .search-products .product-price {
+  font-weight: 600;
+}
+
+main .search-products .category-badge {
+  padding: 4px 8px;
+  background: rgba(37,99,235,0.15);
+  color: #2563eb;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 110px;
+}
+
+main .search-products .carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: background 0.2s, transform 0.1s;
+  z-index: 10;
+}
+
+main .search-products .carousel-arrow:hover {
+  background: #fff;
+}
+
+main .search-products .carousel-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+main .search-products .carousel-arrow:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+main .search-products .carousel-arrow.left {
+  left: 8px;
+}
+
+main .search-products .carousel-arrow.right {
+  right: 8px;
+}
+
+main .search-products .scroll-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 60px;
+  pointer-events: none;
+  border-radius: 0 10px 10px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  main .search-products {
+    background: transparent;
+  }
+  main .search-products .product-card {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  main .search-products .carousel-arrow {
+    background: rgba(40,40,40,0.95);
+    color: #fff;
+  }
+  main .search-products .carousel-arrow:hover {
+    background: #2a2a2a;
+  }
+  main .search-products .category-badge {
+    background: rgba(37,99,235,0.25);
+    color: #6b9eff;
+  }
+}
+
+body.dark main .search-products {
+  background: transparent;
+}
+
+body.dark main .search-products .product-card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+body.dark main .search-products .carousel-arrow {
+  background: rgba(40,40,40,0.95);
+  color: #fff;
+}
+
+body.dark main .search-products .carousel-arrow:hover {
+  background: #2a2a2a;
+}
+
+body.dark main .search-products .category-badge {
+  background: rgba(37,99,235,0.25);
+  color: #6b9eff;
+}
